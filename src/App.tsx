@@ -178,17 +178,28 @@ function App() {
     const moveTo = gsap.quickTo(track, 'position', { duration: reduceMotion ? .01 : 1.12, ease: 'power2.inOut' })
     moveTo.tween.eventCallback('onUpdate', renderTrack)
     moveTrack.current = moveTo
-    const resizeObserver = new ResizeObserver(() => {
+    const updateRunwaySize = () => {
       width = stage.clientWidth
       height = stage.clientHeight
       compact = window.matchMedia('(max-width: 820px)').matches
       renderTrack()
-    })
-    resizeObserver.observe(stage)
+    }
+    const resizeObserver = typeof ResizeObserver !== 'undefined'
+      ? new ResizeObserver(updateRunwaySize)
+      : null
+    if (resizeObserver) {
+      resizeObserver.observe(stage)
+    } else {
+      window.addEventListener('resize', updateRunwaySize)
+    }
     renderTrack()
 
     return () => {
-      resizeObserver.disconnect()
+      if (resizeObserver) {
+        resizeObserver.disconnect()
+      } else {
+        window.removeEventListener('resize', updateRunwaySize)
+      }
       moveTo.tween.kill()
       window.clearTimeout(transitionTimer.current)
       moveTrack.current = null
