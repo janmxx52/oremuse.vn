@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { ArrowDown, ArrowUp, Heart, Menu, Search, ShoppingBag, X } from 'lucide-react'
+import { ArrowDown, Heart, Menu, Search, ShoppingBag, X } from 'lucide-react'
 import { gsap } from 'gsap'
 import { looks, products, productsForModel, runwayModels, type Model, type Product } from './data/lookbook'
 
